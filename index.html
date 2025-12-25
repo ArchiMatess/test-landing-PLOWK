@@ -1,0 +1,500 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>SPACE Y - The Node-Based Output</title>
+
+    <!-- Fonts -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link
+        href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@300;400;500;600;700&family=Syne:wght@400;700;800&display=swap"
+        rel="stylesheet">
+
+    <!-- Tailwind CSS (CDN for immediate usage without build step) -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    colors: {
+                        'neon-orange': '#FF4D00',
+                        'deep-space': '#050510',
+                        'off-white': '#F0F0F0',
+                        'blur-orange': 'rgba(255, 77, 0, 0.6)',
+                        'blur-purple': 'rgba(120, 0, 255, 0.4)',
+                    },
+                    fontFamily: {
+                        'display': ['Syne', 'sans-serif'],
+                        'body': ['Space Grotesk', 'monospace'],
+                    },
+                    boxShadow: {
+                        'hard': '5px 5px 0px 0px #000',
+                        'hard-lg': '8px 8px 0px 0px #000',
+                        'hard-xl': '12px 12px 0px 0px #000',
+                        'hard-reverse': '-5px 5px 0px 0px #000',
+                    },
+                    animation: {
+                        'float': 'float 6s ease-in-out infinite',
+                        'float-delayed': 'float 8s ease-in-out infinite 2s',
+                        'pulse-slow': 'pulse 4s cubic-bezier(0.4, 0, 0.6, 1) infinite',
+                    },
+                    keyframes: {
+                        float: {
+                            '0%, 100%': { transform: 'translateY(0)' },
+                            '50%': { transform: 'translateY(-20px)' },
+                        }
+                    }
+                }
+            }
+        }
+    </script>
+
+    <style>
+        body {
+            background-color: #f3f3f3;
+            color: #111;
+            overflow-x: hidden;
+        }
+
+        /* Lenis Smooth Scroll recommended CSS */
+        html.lenis,
+        html.lenis body {
+            height: auto;
+        }
+
+        .lenis.lenis-smooth {
+            scroll-behavior: auto !important;
+        }
+
+        .lenis.lenis-smooth [data-lenis-prevent] {
+            overscroll-behavior: contain;
+        }
+
+        .lenis.lenis-stopped {
+            overflow: hidden;
+        }
+
+        .lenis.lenis-scrolling iframe {
+            pointer-events: none;
+        }
+
+        /* Custom Utilities */
+        .mesh-gradient {
+            background: radial-gradient(at 0% 0%, rgba(255, 77, 0, 0.5) 0px, transparent 50%),
+                radial-gradient(at 100% 0%, rgba(120, 0, 255, 0.4) 0px, transparent 50%),
+                radial-gradient(at 100% 100%, rgba(255, 77, 0, 0.4) 0px, transparent 50%);
+            filter: blur(80px);
+            opacity: 0.8;
+            z-index: -1;
+        }
+
+        .node-connector {
+            stroke-dasharray: 10;
+            animation: dash 30s linear infinite;
+        }
+
+        @keyframes dash {
+            to {
+                stroke-dashoffset: 1000;
+            }
+        }
+
+        .glass-panel {
+            background: rgba(255, 255, 255, 0.7);
+            backdrop-filter: blur(12px);
+            -webkit-backdrop-filter: blur(12px);
+            border: 2px solid #000;
+        }
+    </style>
+</head>
+
+<body class="font-body selection:bg-neon-orange selection:text-white">
+
+    <!-- Floating Background Mesh -->
+    <div class="fixed inset-0 mesh-gradient pointer-events-none"></div>
+
+    <!-- Navigation -->
+    <nav
+        class="fixed top-0 left-0 w-full z-50 px-6 py-4 flex justify-between items-center mix-blend-difference text-white">
+        <div
+            class="text-2xl font-display font-bold tracking-tighter hover:scale-110 transition-transform cursor-pointer">
+            SPACE Y</div>
+        <div class="hidden md:flex gap-8 font-bold text-sm tracking-widest uppercase">
+            <a href="#features" class="hover:text-neon-orange transition-colors">Nodes</a>
+            <a href="#about" class="hover:text-neon-orange transition-colors">Engine</a>
+            <a href="#pricing" class="hover:text-neon-orange transition-colors">Pricing</a>
+        </div>
+        <a href="login.html"
+            class="bg-white text-black px-6 py-2 font-bold border-2 border-transparent hover:border-black hover:bg-transparent hover:text-white transition-all shadow-none hover:shadow-[4px_4px_0px_0px_#fff] block">
+            GET BETA
+        </a>
+    </nav>
+
+    <!-- Hero Section -->
+    <section class="relative min-h-screen flex flex-col justify-center items-center pt-20 px-6 overflow-hidden">
+        <!-- Visual Node Background (SVG) -->
+        <svg class="absolute inset-0 w-full h-full opacity-30 pointer-events-none" xmlns="http://www.w3.org/2000/svg">
+            <defs>
+                <pattern id="grid" width="40" height="40" patternUnits="userSpaceOnUse">
+                    <path d="M 40 0 L 0 0 0 40" fill="none" stroke="#000" stroke-width="0.5" />
+                </pattern>
+            </defs>
+            <rect width="100%" height="100%" fill="url(#grid)" />
+
+            <!-- Connection Lines -->
+            <path d="M 100 100 C 300 100, 300 400, 600 400" fill="none" stroke="#FF4D00" stroke-width="2"
+                class="node-connector" />
+            <path d="M 800 200 C 600 200, 600 500, 300 500" fill="none" stroke="#7800FF" stroke-width="2"
+                class="node-connector" style="animation-duration: 20s" />
+        </svg>
+
+        <div class="relative z-10 text-center max-w-5xl mx-auto">
+            <div
+                class="inline-block px-4 py-1 border-2 border-black bg-neon-orange text-white font-bold text-xs uppercase tracking-widest mb-6 rotate-[-2deg] shadow-hard">
+                AI-POWRED WORKFLOWS
+            </div>
+
+            <h1
+                class="font-display text-7xl md:text-9xl font-black tracking-tighter leading-[0.85] mb-8 text-black mix-blend-darken">
+                CONTROL<br>
+                <span
+                    class="text-transparent bg-clip-text bg-gradient-to-r from-neon-orange to-purple-600 block transform hover:scale-[1.02] transition-transform duration-500 cursor-default">THE
+                    CHAOS</span>
+            </h1>
+
+            <p class="text-xl md:text-2xl font-medium max-w-2xl mx-auto mb-12 text-gray-800 leading-relaxed">
+                Build consistent AI visuals with perfect node-based precision.
+                Stop guessing. Start architecting.
+            </p>
+
+            <div class="flex flex-col md:flex-row gap-6 justify-center items-center">
+                <a href="login.html"
+                    class="px-8 py-4 bg-black text-white text-lg font-bold border-2 border-black shadow-hard-lg hover:shadow-none hover:translate-x-[4px] hover:translate-y-[4px] transition-all inline-block">
+                    START BUILDING ->
+                </a>
+                <button
+                    class="px-8 py-4 bg-white text-black text-lg font-bold border-2 border-black shadow-hard-lg hover:shadow-none hover:translate-x-[4px] hover:translate-y-[4px] transition-all flex items-center gap-2">
+                    <span class="w-3 h-3 bg-red-500 rounded-full animate-pulse"></span>
+                    WATCH DEMO
+                </button>
+            </div>
+        </div>
+
+        <!-- Floating UI Elements (Parallax) -->
+        <div class="absolute top-1/4 left-10 w-48 p-4 glass-panel rounded-lg shadow-hard animate-float hidden lg:block"
+            data-speed="0.05">
+            <div class="text-xs font-bold text-gray-400 mb-2">INPUT NODE</div>
+            <div class="h-2 bg-gray-200 rounded mb-2 w-3/4"></div>
+            <div class="h-2 bg-gray-200 rounded w-1/2"></div>
+            <div class="absolute -right-1 top-1/2 w-2 h-2 bg-neon-orange rounded-full border border-black"></div>
+        </div>
+
+        <div class="absolute bottom-1/4 right-10 w-64 p-4 glass-panel rounded-lg shadow-hard animate-float-delayed hidden lg:block"
+            data-speed="0.08">
+            <div class="absolute -left-1 top-1/2 w-2 h-2 bg-purple-600 rounded-full border border-black"></div>
+            <div class="text-xs font-bold text-gray-400 mb-2">IMAGE PROCESSOR</div>
+            <div class="h-24 bg-gray-100 rounded border border-gray-200 flex items-center justify-center text-gray-300">
+                PREVIEW</div>
+        </div>
+    </section>
+
+    <!-- Marquee Section -->
+    <div class="bg-black text-white py-4 overflow-hidden border-y-2 border-black rotate-1">
+        <div
+            class="whitespace-nowrap flex gap-8 animate-marquee font-display font-bold text-2xl uppercase tracking-widest">
+            <span>Stable Diffusion XL</span> • <span>Nano banana pro</span> • <span>ControlNet Integrated</span> •
+            <span>Real-time Rendering</span> • <span>4K Upscaling</span> •
+            <span>Stable Diffusion XL</span> • <span>Midjourney V6</span> • <span>ControlNet Integrated</span> •
+            <span>Real-time Rendering</span> • <span>4K Upscaling</span> •
+        </div>
+    </div>
+
+    <!-- Features Section -->
+    <section id="features" class="py-24 px-6 relative">
+        <div class="max-w-7xl mx-auto">
+            <h2 class="font-display text-5xl md:text-7xl font-bold mb-20 text-center uppercase">
+                Why go <span class="bg-neon-orange text-white px-2 transform skew-x-[-10deg] inline-block">Nodal?</span>
+            </h2>
+
+            <div class="grid grid-cols-1 md:grid-cols-3 gap-8">
+                <!-- Feature 1 -->
+                <div
+                    class="group p-8 bg-white border-2 border-black shadow-hard-lg hover:shadow-hard-xl transition-all hover:-translate-y-2">
+                    <div
+                        class="w-16 h-16 bg-neon-orange border-2 border-black mb-6 flex items-center justify-center text-3xl shadow-hard">
+                        ⚡
+                    </div>
+                    <h3 class="font-display text-2xl font-bold mb-4">Infinite Control</h3>
+                    <p class="text-gray-600">Stop fighting the prompt box. Connect paramaters visually and tweak weights
+                        with surgical precision.</p>
+                </div>
+
+                <!-- Feature 2 -->
+                <div
+                    class="group p-8 bg-purple-100 border-2 border-black shadow-hard-lg hover:shadow-hard-xl transition-all hover:-translate-y-2 mt-0 md:mt-12">
+                    <div
+                        class="w-16 h-16 bg-white border-2 border-black mb-6 flex items-center justify-center text-3xl shadow-hard">
+                        🔗
+                    </div>
+                    <h3 class="font-display text-2xl font-bold mb-4">Pipeline Logic</h3>
+                    <p class="text-gray-600">Chain multiple models together. Use SDXL for composition and MJ v6 for
+                        texture. The ultimate workflow.</p>
+                </div>
+
+                <!-- Feature 3 -->
+                <div
+                    class="group p-8 bg-white border-2 border-black shadow-hard-lg hover:shadow-hard-xl transition-all hover:-translate-y-2 mt-0 md:mt-24">
+                    <div
+                        class="w-16 h-16 bg-black text-white border-2 border-transparent mb-6 flex items-center justify-center text-3xl shadow-hard">
+                        💎
+                    </div>
+                    <h3 class="font-display text-2xl font-bold mb-4">Consistent Characters</h3>
+                    <p class="text-gray-600">Lock seeds, use IP-Adapters, and maintain character consistency across
+                        thousands of generations.</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Workflows Section -->
+    <section id="workflows" class="py-24 px-6 bg-gray-50 border-t-2 border-black">
+        <div class="max-w-7xl mx-auto">
+            <h2 class="font-display text-4xl md:text-5xl font-bold mb-12 text-center">
+                POWERFUL <span
+                    class="text-transparent bg-clip-text bg-gradient-to-r from-neon-orange to-purple-600">WORKFLOWS</span>
+            </h2>
+
+            <!-- Tabs -->
+            <div class="flex flex-wrap justify-center gap-4 mb-12" id="workflow-tabs">
+                <button data-tab="video-ads"
+                    class="workflow-tab px-6 py-3 font-bold text-sm md:text-base border-2 border-black bg-neon-orange text-white shadow-hard hover:-translate-y-1 transition-transform uppercase tracking-wider">
+                    Video Ads
+                </button>
+                <button data-tab="infinite-visuals"
+                    class="workflow-tab px-6 py-3 font-bold text-sm md:text-base border-2 border-black bg-white text-black shadow-hard hover:-translate-y-1 transition-transform uppercase tracking-wider">
+                    Infinite Visuals
+                </button>
+                <button data-tab="brand-assets"
+                    class="workflow-tab px-6 py-3 font-bold text-sm md:text-base border-2 border-black bg-white text-black shadow-hard hover:-translate-y-1 transition-transform uppercase tracking-wider">
+                    On-Brand Assets
+                </button>
+            </div>
+
+            <!-- Preview Container -->
+            <div
+                class="relative w-full aspect-[16/9] md:aspect-[2.35/1] bg-white border-2 border-black shadow-hard-xl overflow-hidden rounded-xl">
+                <!-- Dot Grid Background -->
+                <div class="absolute inset-0 opacity-20"
+                    style="background-image: radial-gradient(#000 1px, transparent 1px); background-size: 20px 20px;">
+                </div>
+
+                <!-- Content Container -->
+                <div id="workflow-content"
+                    class="absolute inset-0 p-8 md:p-12 overflow-hidden flex items-center justify-center">
+                    <!-- Dynamic content will be injected here via JS -->
+                </div>
+
+                <!-- Floating Abstract Connectors (Decoration) -->
+                <svg class="absolute inset-0 w-full h-full pointer-events-none opacity-20" class="connector-lines">
+                    <path d="M 0 50 Q 50 50 100 100 T 200 100" stroke="black" fill="none" class="animate-pulse" />
+                </svg>
+            </div>
+        </div>
+    </section>
+
+    <!-- Large Visual Section -->
+    <section id="about" class="py-24 px-6 border-t-2 border-black bg-white overflow-hidden">
+        <div class="max-w-7xl mx-auto flex flex-col md:flex-row gap-12 items-center">
+            <div class="w-full md:w-1/2">
+                <h2 class="font-display text-5xl font-bold mb-8 leading-tight">
+                    THE ENGINE<br>
+                    FOR <span class="italic text-neon-orange">PRO</span> CREATORS
+                </h2>
+                <ul class="space-y-6 text-xl font-medium">
+                    <li class="flex items-center gap-4">
+                        <span class="w-6 h-6 bg-black flex-shrink-0"></span>
+                        Visual Drag & Drop Interface
+                    </li>
+                    <li class="flex items-center gap-4">
+                        <span class="w-6 h-6 bg-neon-orange border border-black flex-shrink-0"></span>
+                        Local & Cloud Execution
+                    </li>
+                    <li class="flex items-center gap-4">
+                        <span class="w-6 h-6 bg-purple-500 border border-black flex-shrink-0"></span>
+                        Community Node Library
+                    </li>
+                </ul>
+            </div>
+            <div class="w-full md:w-1/2 relative">
+                <!-- Abstract UI Representation -->
+                <div
+                    class="aspect-video bg-gray-100 border-4 border-black shadow-hard-xl relative overflow-hidden group">
+                    <div
+                        class="absolute inset-0 bg-[url('https://images.unsplash.com/photo-1620641788421-7a1c342ea42e?q=80&w=1000&auto=format&fit=crop')] bg-cover bg-center opacity-50 grayscale group-hover:grayscale-0 transition-all duration-700">
+                    </div>
+                    <div class="absolute inset-0 bg-black/10"></div>
+
+                    <!-- Nodes overlay -->
+                    <div
+                        class="absolute top-10 left-10 w-32 h-20 bg-white border-2 border-black shadow-hard transform rotate-3 z-10">
+                    </div>
+                    <div
+                        class="absolute bottom-10 right-20 w-40 h-24 bg-neon-orange border-2 border-black shadow-hard transform -rotate-2 z-10 opacity-90">
+                    </div>
+
+                    <!-- Connection line -->
+                    <svg class="absolute inset-0 w-full h-full pointer-events-none z-0">
+                        <line x1="160" y1="80" x2="300" y2="200" stroke="black" stroke-width="4" />
+                    </svg>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Pricing Section -->
+    <section id="pricing" class="py-24 px-6 bg-white border-t-2 border-black relative overflow-hidden">
+        <!-- Decoration Grid -->
+        <div
+            class="absolute top-0 right-0 w-64 h-64 bg-gray-100 border-l-2 border-b-2 border-black rounded-bl-full opacity-50 pointer-events-none">
+        </div>
+
+        <div class="max-w-7xl mx-auto relative z-10">
+            <div class="text-center mb-16">
+                <h2 class="font-display text-5xl md:text-7xl font-bold mb-8 uppercase">
+                    CHOOSE YOUR <span class="text-white bg-black px-2 transform -skew-x-12 inline-block">FUEL</span>
+                </h2>
+
+                <!-- Toggle -->
+                <div class="flex items-center justify-center gap-6">
+                    <span class="font-bold text-gray-400 uppercase tracking-widest text-sm"
+                        id="label-monthly">Monthly</span>
+
+                    <button id="billing-toggle"
+                        class="w-16 h-8 bg-gray-200 border-2 border-black rounded-full shadow-hard relative transition-colors duration-300">
+                        <div
+                            class="absolute top-1 left-1 w-5 h-5 bg-black rounded-full transition-transform duration-300 transform translate-x-0">
+                        </div>
+                    </button>
+
+                    <span class="font-bold text-black uppercase tracking-widest text-sm" id="label-yearly">Yearly</span>
+
+                    <!-- Save Badge -->
+                    <div
+                        class="bg-neon-orange text-white text-[10px] font-bold px-2 py-1 border border-black transform rotate-12 shadow-sm">
+                        SAVE 20%
+                    </div>
+                </div>
+            </div>
+
+            <div class="grid grid-cols-1 md:grid-cols-3 gap-8 items-start">
+
+                <!-- Card 1: Hobbyist -->
+                <div class="bg-white border-2 border-black p-8 shadow-hard hover:shadow-hard-xl transition-all">
+                    <h3 class="font-display text-2xl font-bold mb-2">HOBBYIST</h3>
+                    <div class="text-sm font-bold text-gray-500 mb-6 uppercase tracking-widest">For experimenting</div>
+                    <div class="mb-8">
+                        <span class="text-5xl font-bold font-display count-up" data-monthly="0" data-yearly="0">0</span>
+                        <span class="text-xl font-bold">$</span>
+                    </div>
+                    <ul class="space-y-4 mb-8 font-bold text-sm">
+                        <li class="flex items-center gap-3"><span class="text-neon-orange">☑</span> 50 Generations / day
+                        </li>
+                        <li class="flex items-center gap-3"><span class="text-neon-orange">☑</span> Standard Speed</li>
+                        <li class="flex items-center gap-3"><span class="text-neon-orange">☑</span> Public Gallery</li>
+                        <li class="flex items-center gap-3 text-gray-400"><span class="text-gray-300">☒</span> No Nodes
+                            Access</li>
+                    </ul>
+                    <button
+                        class="w-full py-4 border-2 border-black font-bold uppercase hover:bg-black hover:text-white transition-colors">Start
+                        Free</button>
+                </div>
+
+                <!-- Card 2: Pro (Featured) -->
+                <div
+                    class="bg-neon-orange border-2 border-black p-8 shadow-hard-xl transform md:-translate-y-4 relative">
+                    <div
+                        class="absolute top-0 right-0 bg-black text-white text-xs font-bold px-3 py-1 border-l-2 border-b-2 border-black">
+                        POPULAR</div>
+                    <h3 class="font-display text-2xl font-bold mb-2">PRO CREATOR</h3>
+                    <div class="text-sm font-bold text-black/70 mb-6 uppercase tracking-widest">For serious work</div>
+                    <div class="mb-8">
+                        <span class="text-5xl font-bold font-display count-up" data-monthly="29"
+                            data-yearly="290">29</span>
+                        <span class="text-xl font-bold">$</span>
+                    </div>
+                    <ul class="space-y-4 mb-8 font-bold text-sm">
+                        <li class="flex items-center gap-3"><span class="text-white">☑</span> Unlimited Generations</li>
+                        <li class="flex items-center gap-3"><span class="text-white">☑</span> Fast Fast GPU</li>
+                        <li class="flex items-center gap-3"><span class="text-white">☑</span> Full Node Editor</li>
+                        <li class="flex items-center gap-3"><span class="text-white">☑</span> Private Mode</li>
+                    </ul>
+                    <button
+                        class="w-full py-4 bg-black text-white border-2 border-black font-bold uppercase hover:bg-white hover:text-black transition-colors shadow-hard hover:translate-x-[2px] hover:translate-y-[2px] hover:shadow-none">Go
+                        Pro</button>
+                </div>
+
+                <!-- Card 3: Studio -->
+                <div
+                    class="bg-black text-white border-2 border-black p-8 shadow-hard hover:shadow-hard-xl transition-all">
+                    <h3 class="font-display text-2xl font-bold mb-2">STUDIO</h3>
+                    <div class="text-sm font-bold text-gray-500 mb-6 uppercase tracking-widest">For teams</div>
+                    <div class="mb-8">
+                        <span class="text-5xl font-bold font-display count-up" data-monthly="99"
+                            data-yearly="990">99</span>
+                        <span class="text-xl font-bold">$</span>
+                    </div>
+                    <ul class="space-y-4 mb-8 font-bold text-sm text-gray-300">
+                        <li class="flex items-center gap-3"><span class="text-neon-orange">☑</span> Everything in Pro
+                        </li>
+                        <li class="flex items-center gap-3"><span class="text-neon-orange">☑</span> 5 Team Seats</li>
+                        <li class="flex items-center gap-3"><span class="text-neon-orange">☑</span> API Access</li>
+                        <li class="flex items-center gap-3"><span class="text-neon-orange">☑</span> Priority Support
+                        </li>
+                    </ul>
+                    <button
+                        class="w-full py-4 bg-white text-black border-2 border-transparent font-bold uppercase hover:bg-neon-orange transition-colors">Contact
+                        Sales</button>
+                </div>
+
+            </div>
+        </div>
+    </section>
+
+    <!-- Footer -->
+    <footer class="bg-black text-white pt-24 pb-12 px-6 border-t-2 border-black">
+        <div class="max-w-7xl mx-auto flex flex-col md:flex-row justify-between items-start gap-12">
+            <div>
+                <h2 class="font-display text-4xl font-bold mb-4">SPACE Y</h2>
+                <p class="text-gray-400 max-w-xs">The visual operating system for the AI generation.</p>
+            </div>
+            <div class="flex gap-12 text-sm uppercase tracking-widest text-gray-400">
+                <div class="flex flex-col gap-4">
+                    <span class="text-white font-bold">Platform</span>
+                    <a href="#" class="hover:text-neon-orange">Download</a>
+                    <a href="#" class="hover:text-neon-orange">Pricing</a>
+                    <a href="#" class="hover:text-neon-orange">Docs</a>
+                </div>
+                <div class="flex flex-col gap-4">
+                    <span class="text-white font-bold">Social</span>
+                    <a href="#" class="hover:text-neon-orange">Twitter</a>
+                    <a href="#" class="hover:text-neon-orange">Discord</a>
+                    <a href="#" class="hover:text-neon-orange">GitHub</a>
+                </div>
+            </div>
+        </div>
+        <div class="mt-24 pt-8 border-t border-gray-800 text-center text-xs text-gray-600 uppercase tracking-widest">
+            © 2024 Space Y Inc. All rights reserved. Brutally Simple.
+        </div>
+    </footer>
+
+    <!-- Scripts -->
+    <script src="https://cdn.jsdelivr.net/gh/studio-freight/lenis@1.0.29/bundled/lenis.min.js"></script>
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.2/gsap.min.js"></script>
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.2/ScrollTrigger.min.js"></script>
+    <script src="./script.js"></script>
+</body>
+
+</html>

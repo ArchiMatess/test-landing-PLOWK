@@ -1,0 +1,178 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>SPACE Y - Access Point</title>
+
+    <!-- Fonts -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link
+        href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@300;400;500;600;700&family=Syne:wght@400;700;800&display=swap"
+        rel="stylesheet">
+
+    <!-- Tailwind CSS -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    colors: {
+                        'neon-orange': '#FF4D00',
+                        'deep-space': '#050510',
+                        'off-white': '#F0F0F0',
+                    },
+                    fontFamily: {
+                        'display': ['Syne', 'sans-serif'],
+                        'body': ['Space Grotesk', 'monospace'],
+                    },
+                    boxShadow: {
+                        'hard': '5px 5px 0px 0px #000',
+                        'hard-lg': '8px 8px 0px 0px #000',
+                        'hard-reverse': '-5px 5px 0px 0px #000',
+                    }
+                }
+            }
+        }
+    </script>
+    <style>
+        body {
+            background-color: #f3f3f3;
+            color: #111;
+        }
+
+        .mesh-gradient {
+            background: radial-gradient(at 0% 0%, rgba(255, 77, 0, 0.5) 0px, transparent 50%),
+                radial-gradient(at 100% 0%, rgba(120, 0, 255, 0.4) 0px, transparent 50%),
+                radial-gradient(at 100% 100%, rgba(255, 77, 0, 0.4) 0px, transparent 50%);
+            filter: blur(80px);
+            opacity: 0.8;
+            z-index: -1;
+        }
+    </style>
+</head>
+
+<body class="font-body min-h-screen flex items-center justify-center p-6 relative overflow-hidden">
+
+    <!-- Background -->
+    <div class="fixed inset-0 mesh-gradient pointer-events-none"></div>
+
+    <!-- Back Button -->
+    <a href="index.html"
+        class="absolute top-6 left-6 font-bold uppercase tracking-widest hover:text-neon-orange transition-colors flex items-center gap-2">
+        <span><-< /span> Orbital Return
+    </a>
+
+    <!-- Auth Card -->
+    <div class="bg-white border-2 border-black w-full max-w-md shadow-hard-lg relative z-10">
+        <!-- Floating Decoration -->
+        <div
+            class="absolute -top-4 -right-4 w-12 h-12 bg-neon-orange border-2 border-black rotate-12 flex items-center justify-center font-bold text-white shadow-hard">
+            !
+        </div>
+
+        <!-- Header -->
+        <div class="p-8 pb-0 text-center">
+            <h1 class="font-display text-4xl font-bold uppercase mb-2">Access Point</h1>
+            <p class="text-gray-500 text-sm font-bold uppercase tracking-widest">Identify Yourself</p>
+        </div>
+
+        <!-- Toggle Tabs -->
+        <div class="flex border-b-2 border-black mt-8">
+            <button id="tab-login"
+                class="flex-1 py-4 font-bold bg-black text-white uppercase tracking-widest transition-colors">Login</button>
+            <button id="tab-signup"
+                class="flex-1 py-4 font-bold bg-white text-gray-400 hover:text-black hover:bg-gray-50 uppercase tracking-widest transition-colors border-l-2 border-black">Sign
+                Up</button>
+        </div>
+
+        <!-- Form Area -->
+        <div class="p-8">
+            <form class="space-y-6">
+                <!-- Name Field (Hidden by default) -->
+                <div id="field-name" class="hidden">
+                    <label class="block font-bold text-xs uppercase tracking-widest mb-2">Codename</label>
+                    <input type="text"
+                        class="w-full bg-gray-50 border-2 border-black p-3 font-bold focus:outline-none focus:shadow-hard transition-shadow placeholder-gray-400"
+                        placeholder="e.g. NodeMaster">
+                </div>
+
+                <div>
+                    <label class="block font-bold text-xs uppercase tracking-widest mb-2">Comms Channel (Email)</label>
+                    <input type="email"
+                        class="w-full bg-gray-50 border-2 border-black p-3 font-bold focus:outline-none focus:shadow-hard transition-shadow placeholder-gray-400"
+                        placeholder="user@space-y.com">
+                </div>
+
+                <div>
+                    <label class="block font-bold text-xs uppercase tracking-widest mb-2">Access Key (Password)</label>
+                    <input type="password"
+                        class="w-full bg-gray-50 border-2 border-black p-3 font-bold focus:outline-none focus:shadow-hard transition-shadow placeholder-gray-400"
+                        placeholder="••••••••">
+                </div>
+
+                <button id="submit-btn" type="submit"
+                    class="w-full bg-neon-orange border-2 border-black p-4 font-bold text-white uppercase tracking-widest shadow-hard hover:translate-x-[2px] hover:translate-y-[2px] hover:shadow-none transition-all">
+                    Initialize Session
+                </button>
+            </form>
+
+            <div class="mt-8 pt-8 border-t-2 border-dashed border-gray-300 text-center">
+                <p class="text-xs font-bold uppercase text-gray-400 mb-4">Or bypass via</p>
+                <div class="flex gap-4 justify-center">
+                    <button
+                        class="w-12 h-12 border-2 border-black flex items-center justify-center hover:bg-black hover:text-white transition-colors shadow-hard">G</button>
+                    <button
+                        class="w-12 h-12 border-2 border-black flex items-center justify-center hover:bg-black hover:text-white transition-colors shadow-hard">git</button>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Script -->
+    <script>
+        const tabLogin = document.getElementById('tab-login');
+        const tabSignup = document.getElementById('tab-signup');
+        const fieldName = document.getElementById('field-name');
+        const submitBtn = document.getElementById('submit-btn');
+        let isLogin = true;
+
+        function switchMode(login) {
+            isLogin = login;
+            if (isLogin) {
+                // Login Mode
+                tabLogin.classList.add('bg-black', 'text-white');
+                tabLogin.classList.remove('bg-white', 'text-gray-400', 'hover:text-black', 'hover:bg-gray-50');
+
+                tabSignup.classList.add('bg-white', 'text-gray-400', 'hover:text-black', 'hover:bg-gray-50');
+                tabSignup.classList.remove('bg-black', 'text-white');
+
+                fieldName.classList.add('hidden');
+                submitBtn.innerText = 'Initialize Session';
+                // Add redirect logic for demo
+                const form = document.querySelector('form');
+                form.onsubmit = (e) => {
+                    e.preventDefault();
+                    window.location.href = 'dashboard.html';
+                }
+            } else {
+                // Signup Mode
+                tabSignup.classList.add('bg-black', 'text-white');
+                tabSignup.classList.remove('bg-white', 'text-gray-400', 'hover:text-black', 'hover:bg-gray-50');
+
+                tabLogin.classList.add('bg-white', 'text-gray-400', 'hover:text-black', 'hover:bg-gray-50');
+                tabLogin.classList.remove('bg-black', 'text-white');
+
+                fieldName.classList.remove('hidden');
+                submitBtn.innerText = 'Join The Network';
+            }
+        }
+
+        tabLogin.addEventListener('click', () => switchMode(true));
+        tabSignup.addEventListener('click', () => switchMode(false));
+    </script>
+</body>
+
+</html>
